@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARD PRIME | Adquira seu Card por $19,99</title>
+    <meta name="description" content="Adquira seu CARD por preço fixo e descubra bônus de até $400. Atendimento rápido via Telegram.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: #16161a;
+            --primary: #8b5cf6; /* Roxo Neon */
+            --secondary: #3b82f6; /* Azul Tech */
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        .btn-header {
+            background: var(--accent-gradient);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 5% 100px;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-bullets {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .bullet {
+            background: rgba(255,255,255,0.03);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bullet i { color: var(--primary); }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            padding: 18px 35px;
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            padding: 18px 35px;
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3); }
+
+        /* --- Seções Gerais --- */
+        section { padding: 100px 5%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title p { color: var(--text-dim); }
+
+        /* --- Cards Benefícios --- */
+        .grid-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover { border-color: var(--primary); background: #1c1c21; }
+        .benefit-card i { font-size: 2rem; margin-bottom: 20px; color: var(--secondary); }
+
+        /* --- Como Funciona --- */
+        .step-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: 800;
+        }
+
+        /* --- Catálogo de Cards --- */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: linear-gradient(180deg, #1a1a20 0%, #0f0f0f 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .price { font-size: 2rem; font-weight: 800; margin: 15px 0; }
+        .bonus-tag { color: #10b981; font-weight: 600; display: block; margin-bottom: 25px; }
+
+        /* --- FAQ --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        details {
+            background: var(--card-bg);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+        }
+        summary { font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::after { content: '+'; color: var(--primary); font-size: 1.5rem; }
+        details[open] summary::after { content: '-'; }
+        details p { padding-top: 15px; color: var(--text-dim); }
+
+        /* --- Modal Checkout --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            margin: 20px auto;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-dim); }
+
+        footer {
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: #070708;
+        }
+
+        /* --- Mobile Adjustments --- */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CARD PRIME</div>
+        <nav>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#catalogo">Cards</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <a href="javascript:void(0)" onclick="openModal()" class="btn-header">Comprar agora</a>
+    </header>
+
+    <section class="hero">
+        <h1>Seu CARD por apenas <span style="color: var(--primary);">$19,99</span></h1>
+        <p>Simples, rápido e direto ao ponto. Adquira seu card e receba as instruções completas no Telegram.</p>
+        
+        <div class="hero-bullets">
+            <div class="bullet"><i class="fas fa-tag"></i> Preço fixo: $19,99</div>
+            <div class="bullet"><i class="fas fa-gift"></i> Bônus de até $400*</div>
+            <div class="bullet"><i class="fab fa-telegram"></i> Entrega via Telegram</div>
+        </div>
+
+        <div class="cta-group">
+            <button onclick="openModal()" class="btn-primary">Comprar agora</button>
+            <a href="#como-funciona" class="btn-secondary">Ver como funciona</a>
+        </div>
+        <p style="font-size: 0.75rem; margin-top: 20px; color: var(--text-dim);">*Bônus variável, depende do card. Consulte detalhes no atendimento.</p>
+    </section>
+
+    <section id="beneficios">
+        <div class="section-title">
+            <h2>Por que escolher nossos Cards</h2>
+            <p>Eficiência e transparência em cada etapa.</p>
+        </div>
+        <div class="grid-benefits">
+            <div class="benefit-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Processo Simples</h3>
+                <p>Sem burocracia. Compra em poucos cliques e direcionamento imediato.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-shield-check"></i>
+                <h3>Suporte Rápido</h3>
+                <p>Nossa equipe está pronta no Telegram para guiar você.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-paper-plane"></i>
+                <h3>Acesso às Instruções</h3>
+                <p>Tudo o que você precisa saber enviado diretamente no seu chat.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona" style="background: rgba(255,255,255,0.02);">
+        <div class="section-title">
+            <h2>Como funciona</h2>
+            <p>Siga o passo a passo para garantir seu card.</p>
+        </div>
+        <div class="step-container">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Clique em Comprar</h4>
+                <p>Escolha qualquer card por $19,99.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Escaneie o QR Code</h4>
+                <p>No checkout, acesse o nosso canal oficial.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Fale Conosco</h4>
+                <p>Chame no Telegram @WESLEYSQ7.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Receba as Instruções</h4>
+                <p>Finalize seu atendimento e aproveite.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo">
+        <div class="section-title">
+            <h2>Escolha seu Card</h2>
+            <p>Todos os cards possuem o valor fixo de adesão.</p>
+        </div>
+        <div class="catalog">
+            <div class="product-card">
+                <h3>Card Start</h3>
+                <div class="price">$19,99</div>
+                <span class="bonus-tag">Bônus: até $100</span>
+                <button onclick="openModal()" class="btn-primary" style="width: 100%;">Comprar agora</button>
+            </div>
+            <div class="product-card">
+                <h3>Card Gold</h3>
+                <div class="price">$19,99</div>
+                <span class="bonus-tag">Bônus: até $250</span>
+                <button onclick="openModal()" class="btn-primary" style="width: 100%;">Comprar agora</button>
+            </div>
+            <div class="product-card">
+                <div style="position: absolute; top: 10px; right: 10px; background: gold; color: black; font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; font-weight: bold;">POPULAR</div>
+                <h3>Card Diamond</h3>
+                <div class="price">$19,99</div>
+                <span class="bonus-tag">Bônus: até $400</span>
+                <button onclick="openModal()" class="btn-primary" style="width: 100%;">Comprar agora</button>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-size: 0.8rem; color: var(--text-dim);">Existem outras variações (Silver, Plus, Platinum) disponíveis no atendimento.</p>
+    </section>
+
+    <section id="depoimentos">
+        <div class="section-title">
+            <h2>O que dizem nossos clientes</h2>
+        </div>
+        <div class="grid-benefits">
+            <div class="benefit-card">
+                <div style="color: gold; margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Atendimento foi rápido e objetivo. Recomendo."</p>
+                <small>- Lucas R.</small>
+            </div>
+            <div class="benefit-card">
+                <div style="color: gold; margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Comprei em 1 minuto e já fui direcionado pro suporte via QR."</p>
+                <small>- Marcos V.</small>
+            </div>
+            <div class="benefit-card">
+                <div style="color: gold; margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Tudo organizado e bem explicado, nota 10."</p>
+                <small>- Ana P.</small>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-size: 0.8rem; color: var(--text-dim);">Resultados e bônus podem variar.</p>
+    </section>
+
+    <section id="faq">
+        <div class="section-title">
+            <h2>Perguntas Frequentes</h2>
+        </div>
+        <div class="faq-container">
+            <details>
+                <summary>O valor é sempre $19,99?</summary>
+                <p>Sim, o valor fixo por unidade de card é de $19,99.</p>
+            </details>
+            <details>
+                <summary>O bônus é garantido?</summary>
+                <p>Não. O bônus é variável até o limite informado em cada card. Você deve consultar os detalhes no atendimento.</p>
+            </details>
+            <details>
+                <summary>Como recebo após comprar?</summary>
+                <p>Após escanear o QR Code, você será orientado passo a passo pela nossa equipe no Telegram.</p>
+            </details>
+            <details>
+                <summary>Quanto tempo demora?</summary>
+                <p>Geralmente o contato e as instruções são imediatos após você enviar mensagem.</p>
+            </details>
+            <details>
+                <summary>Preciso ter Telegram?</summary>
+                <p>Sim, o Telegram é nossa ferramenta exclusiva de atendimento e suporte.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CARD PRIME. Todos os direitos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-dim);">Este site não promete ganhos garantidos. Bônus e condições podem variar conforme o card escolhido e disponibilidade.</p>
+        <div style="margin-top: 20px;">
+            <a href="#" style="color: var(--text-dim); font-size: 0.8rem; margin: 0 10px;">Termos</a>
+            <a href="#" style="color: var(--text-dim); font-size: 0.8rem; margin: 0 10px;">Privacidade</a>
+        </div>
+    </footer>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 10px;">Finalizar Compra</h2>
+            <p style="color: var(--primary); font-weight: 800; font-size: 1.5rem;">$19,99</p>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-top: 10px;">Escaneie o QR Code abaixo para entrar em contato e concluir o atendimento.</p>
+            
+            <div class="qr-placeholder">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://t.me/WESLEYSQ7" alt="QR Code Telegram">
+            </div>
+
+            <p style="font-weight: 600; margin-bottom: 20px;">Telegram: @WESLEYSQ7</p>
+
+            <a href="https://t.me/WESLEYSQ7" target="_blank" class="btn-primary" style="display: block; text-decoration: none; margin-bottom: 10px;">Já escaneei, abrir Telegram</a>
+            
+            <button onclick="copyUser()" class="btn-secondary" style="width: 100%; cursor: pointer;">Copiar usuário</button>
+
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: left; font-size: 0.8rem;">
+                <p><strong>Resumo:</strong></p>
+                <p>Produto: 1x Card Prime</p>
+                <p>Bônus: até $400 (Varia por card)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('checkoutModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function copyUser() {
+            navigator.clipboard.writeText("@WESLEYSQ7");
+            alert("Usuário @WESLEYSQ7 copiado!");
+        }
+    </script>
+</body>
+</html>
